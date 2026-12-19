@@ -1,0 +1,1506 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NTOX — The Spatial IDE for the AI Era</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <meta
+      name="description"
+      content="Stop drowning in 40 text tabs. NTOX is a Spatial IDE designed for AI-native software architects: see your entire system live, point directly at running software, tune at 60 FPS, and command any cloud or local model."
+    />
+    <meta
+      name="keywords"
+      content="Spatial IDE, AI IDE, AI software architecture, visual AI code editor, post-IDE, AI coding workspace, local AI IDE, open source IDE, Windows AI IDE"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="NTOX — The Spatial IDE for the AI Era" />
+    <meta
+      property="og:description"
+      content="Software is no longer typed line by line. Direct your system visually, shape running apps live, and command any AI model with zero lock-in."
+    />
+    <meta property="og:image" content="./screenshots/02-spatial-deck.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NTOX — Stop Reading Walls of Code. Architect the System." />
+    <meta
+      name="twitter:description"
+      content="The Spatial IDE built for AI-native builders. Open-source core, local-first, zero lock-in."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "NTOX IDE",
+        "operatingSystem": "Windows",
+        "applicationCategory": "DeveloperApplication",
+        "softwareVersion": "0.1.0",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        "description": "Spatial IDE for AI-native software architects: visual architecture map, direct live picking, 60 FPS live parameter tuning, and multi-model agent control."
+      }
+    </script>
+    <style>
+      /* ============ PURE NTOX MONOCHROME SYSTEM ============ */
+      :root {
+        --bg: #000000;
+        --surface: #050507;
+        --card: #0a0a0d;
+        --card-hover: #101015;
+        --line: rgba(255, 255, 255, 0.12);
+        --line-strong: rgba(255, 255, 255, 0.28);
+        --ink: #ffffff;
+        --ink-2: #e4e4e7;
+        --muted: #9ca3af;
+        --dim: #6b7280;
+        --mono: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+        --sans: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; background: var(--bg); }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      *::-webkit-scrollbar { width: 5px; height: 5px; }
+      *::-webkit-scrollbar-track { background: transparent; }
+      *::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 999px; }
+      a { color: inherit; text-decoration: none; }
+
+      .ic {
+        width: 15px;
+        height: 15px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.65;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+      }
+
+      /* ============ SINGLE HIGH-CONTRAST MONOCHROME NAVBAR ============ */
+      .site-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        height: 64px;
+        padding: 0 4.5vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: #ffffff;
+      }
+      .nav-brand-mark {
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.42em;
+      }
+      .nav-brand-ver {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: #e4e4e7;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        padding: 2px 8px;
+        border-radius: 3px;
+        letter-spacing: 0.08em;
+      }
+      .nav-center {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        background: rgba(10, 10, 14, 0.85);
+        border: 1px solid var(--line);
+        border-radius: 7px;
+      }
+      .nav-center a {
+        padding: 6px 14px;
+        border-radius: 4px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #d4d4d8;
+        transition: all 0.15s ease;
+      }
+      .nav-center a.active {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.14);
+      }
+      .nav-center a:hover {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .mobile-menu-btn {
+        display: none;
+        padding: 7px 12px;
+        border-radius: 5px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        background: rgba(12, 12, 16, 0.92);
+        color: #ffffff;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+      }
+      .mobile-drawer {
+        display: none;
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        z-index: 99;
+        background: rgba(5, 5, 8, 0.96);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--line-strong);
+        padding: 16px 4.5vw 22px;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .mobile-drawer.open { display: flex; }
+      .mobile-drawer a {
+        padding: 11px 12px;
+        border-radius: 5px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink-2);
+        border: 1px solid transparent;
+      }
+      .mobile-drawer a:hover {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.08);
+        border-color: var(--line);
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* ============ MONOCHROME BUTTONS ============ */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 18px;
+        border-radius: 5px;
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        background: rgba(12, 12, 16, 0.92);
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.16s ease;
+      }
+      .btn:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: #ffffff;
+      }
+      .btn.primary {
+        background: #ffffff;
+        color: #000000;
+        border-color: #ffffff;
+        font-weight: 700;
+      }
+      .btn.primary:hover {
+        background: #e4e4e7;
+      }
+
+      /* ============ EXACT NTOX WEBGL2 ECLIPSE HERO ============ */
+      .splash {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        min-height: 700px;
+        overflow: hidden;
+        background: #000000;
+        color: #ffffff;
+        isolation: isolate;
+        border-bottom: 1px solid var(--line);
+      }
+      .launch-landscape,
+      .launch-grain {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .launch-landscape { display: block; }
+      .no-gl .launch-landscape {
+        background: radial-gradient(ellipse at 50% 45%, #080a10, #000 70%);
+      }
+      .launch-grain {
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.1;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+        mix-blend-mode: screen;
+      }
+      .splash::after {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(180deg, rgba(0, 0, 0, 0.48) 0%, transparent 18%, transparent 60%, rgba(0, 0, 0, 0.92) 100%),
+          radial-gradient(ellipse at center, transparent 36%, rgba(0, 0, 0, 0.34) 100%);
+      }
+      .launch-copy,
+      .launch-bottom {
+        position: absolute;
+        z-index: 2;
+      }
+      .launch-copy {
+        top: 41%;
+        left: 50%;
+        width: min(92vw, 760px);
+        transform: translate(-50%, -50%);
+        text-align: center;
+        padding: 30px 26px;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(0, 0, 0, 0.86) 0%,
+          rgba(0, 0, 0, 0.48) 58%,
+          rgba(0, 0, 0, 0) 80%
+        );
+      }
+      .launch-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 5px 14px;
+        border-radius: 999px;
+        background: rgba(6, 6, 10, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.26);
+        color: #f4f4f5;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+      }
+      .launch-eyebrow i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+      }
+      .launch-copy h1 {
+        margin: 18px 0 0;
+        padding-left: 0.72em;
+        font-size: clamp(46px, 6.2vw, 84px);
+        font-weight: 300;
+        line-height: 0.95;
+        letter-spacing: 0.72em;
+        color: #ffffff;
+        text-shadow: 0 2px 34px rgba(0, 0, 0, 0.95), 0 0 28px rgba(225, 234, 255, 0.32);
+      }
+      .launch-headline {
+        margin: 22px auto 0;
+        max-width: 620px;
+        color: #ffffff;
+        font-size: clamp(19px, 2.2vw, 26px);
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        line-height: 1.32;
+        text-shadow: 0 2px 24px rgba(0, 0, 0, 1);
+      }
+      .launch-subcopy {
+        margin: 12px auto 0;
+        max-width: 540px;
+        color: #d4d4d8;
+        font-size: clamp(14px, 1.2vw, 15.5px);
+        line-height: 1.55;
+        text-shadow: 0 2px 18px rgba(0, 0, 0, 1);
+      }
+      .launch-bottom {
+        inset: auto 0 0;
+        padding: 0 4.2vw 38px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .launch-dock {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 24px;
+        border-radius: 10px;
+        background: rgba(5, 5, 8, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.94);
+      }
+      .launch-action-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .launch-cta-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 26px;
+        border: 1px solid #ffffff;
+        border-radius: 5px;
+        background: #ffffff;
+        color: #000000;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.18s ease;
+      }
+      .launch-cta-primary:hover {
+        background: #e4e4e7;
+        transform: translateY(-1px);
+      }
+      .launch-cta-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 13px 22px;
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        border-radius: 5px;
+        background: rgba(14, 14, 18, 0.92);
+        color: #ffffff;
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.18s ease;
+      }
+      .launch-cta-secondary:hover {
+        border-color: #ffffff;
+        background: rgba(255, 255, 255, 0.14);
+        transform: translateY(-1px);
+      }
+      .launch-meta {
+        font-family: var(--sans);
+        font-size: 12.5px;
+        color: #a1a1aa;
+        letter-spacing: 0.01em;
+      }
+
+      /* ============ EDITORIAL MANIFESTO SECTION ============ */
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 96px 4.5vw;
+      }
+      .section-border {
+        border-top: 1px solid var(--line);
+      }
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        letter-spacing: 0.22em;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      .manifesto-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 48px;
+        align-items: start;
+      }
+      .manifesto-lead {
+        margin: 0;
+        font-size: clamp(28px, 3.6vw, 46px);
+        font-weight: 500;
+        line-height: 1.12;
+        letter-spacing: -0.035em;
+        color: #ffffff;
+      }
+      .manifesto-lead span {
+        color: var(--dim);
+      }
+      .manifesto-timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        border-left: 1px solid var(--line-strong);
+        padding-left: 24px;
+      }
+      .era-item .era-year {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        color: var(--dim);
+        margin-bottom: 4px;
+      }
+      .era-item.now .era-year {
+        color: #ffffff;
+      }
+      .era-item p {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+      .era-item.now p {
+        color: #ffffff;
+        font-weight: 500;
+      }
+
+      /* ============ INTERACTIVE SCREENSHOT SHOWCASE ============ */
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 24px;
+        flex-wrap: wrap;
+        margin-bottom: 38px;
+      }
+      .section-head h2 {
+        margin: 0;
+        font-size: clamp(26px, 3.2vw, 40px);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        max-width: 640px;
+        line-height: 1.12;
+      }
+      .section-head p {
+        margin: 0;
+        max-width: 420px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.6;
+      }
+      .viewport-shell {
+        background: var(--surface);
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 36px 96px rgba(0, 0, 0, 0.92);
+      }
+      .viewport-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 16px;
+        background: #040406;
+        border-bottom: 1px solid var(--line);
+        flex-wrap: wrap;
+      }
+      .vp-dots { display: flex; gap: 7px; }
+      .vp-dots i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28); display: block; }
+      .vp-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+      .vp-tab {
+        padding: 7px 14px;
+        border-radius: 4px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--ink-2);
+        font-size: 12.5px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .vp-tab:hover { color: #ffffff; border-color: var(--line-strong); }
+      .vp-tab.active { background: #ffffff; color: #000000; border-color: #ffffff; font-weight: 700; }
+      .vp-stage { background: #000000; cursor: zoom-in; }
+      .vp-stage img { width: 100%; height: auto; display: block; }
+      .vp-caption-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 18px;
+        background: var(--card);
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+        color: var(--ink-2);
+        flex-wrap: wrap;
+      }
+
+      /* ============ ALTERNATING EDITORIAL PILLARS + PRECISION MONOCHROME SVGS ============ */
+      .pillars {
+        display: flex;
+        flex-direction: column;
+        gap: 72px;
+      }
+      .pillar-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 52px;
+        align-items: center;
+      }
+      .pillar-row.reverse .pillar-visual { order: -1; }
+      .pillar-index {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.2em;
+        color: var(--dim);
+        margin-bottom: 12px;
+      }
+      .pillar-copy h3 {
+        margin: 0 0 16px;
+        font-size: clamp(24px, 2.8vw, 34px);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1.14;
+      }
+      .pillar-copy p {
+        margin: 0 0 22px;
+        font-size: 15.5px;
+        color: var(--muted);
+        line-height: 1.68;
+      }
+      .pillar-points {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 14px;
+        color: var(--ink-2);
+      }
+      .pillar-points li {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+      .pillar-points li::before {
+        content: "—";
+        color: var(--dim);
+        font-family: var(--mono);
+      }
+      .pillar-visual {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 24px;
+        position: relative;
+        overflow: hidden;
+      }
+      .pillar-visual::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.05), transparent 65%);
+        pointer-events: none;
+      }
+      .pillar-visual svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Subtle pure-monochrome vector motion */
+      .rot-slow { transform-origin: 240px 160px; animation: spinCW 42s linear infinite; }
+      .rot-rev  { transform-origin: 240px 160px; animation: spinCCW 28s linear infinite; }
+      @keyframes spinCW  { to { transform: rotate(360deg); } }
+      @keyframes spinCCW { to { transform: rotate(-360deg); } }
+      .dash-flow { stroke-dasharray: 4 6; animation: dashMove 18s linear infinite; }
+      @keyframes dashMove { to { stroke-dashoffset: -140; } }
+
+      /* ============ EDITORIAL HAIRLINE PRICING (2-COLUMN) ============ */
+      .pricing-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+      .p-col {
+        padding: 36px 34px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .p-col + .p-col {
+        border-left: 1px solid var(--line);
+        background: var(--card);
+      }
+      .p-col-eyebrow {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: 0.18em;
+        color: var(--dim);
+        text-transform: uppercase;
+      }
+      .p-col h3 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
+      .p-sub { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.55; }
+      .price { font-family: var(--sans); font-variant-numeric: tabular-nums; font-size: 38px; font-weight: 600; letter-spacing: -0.03em; margin: 6px 0; }
+      .price small { font-family: var(--sans); font-size: 13.5px; color: var(--muted); font-weight: 400; letter-spacing: 0; }
+      ul.feats {
+        margin: 8px 0 22px;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 14px;
+        color: var(--ink-2);
+        flex: 1;
+      }
+      ul.feats li::before { content: "→ "; color: var(--dim); font-family: var(--mono); }
+
+      .tech-bridge {
+        margin-top: 44px;
+        padding: 26px 30px;
+        border-radius: 10px;
+        background: var(--surface);
+        border: 1px solid var(--line-strong);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .tech-bridge h4 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+      .tech-bridge p { margin: 0; color: var(--muted); font-size: 14px; max-width: 620px; }
+
+      /* ============ LIGHTBOX & FOOTER ============ */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        background: rgba(0, 0, 0, 0.94);
+        backdrop-filter: blur(10px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        cursor: zoom-out;
+      }
+      .lightbox.open { display: flex; }
+      .lightbox img { max-width: 96vw; max-height: 92vh; border: 1px solid var(--line-strong); border-radius: 6px; }
+
+      footer {
+        border-top: 1px solid var(--line);
+        background: var(--surface);
+        padding: 40px 4.5vw;
+      }
+      .footer-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        font-family: var(--sans);
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+      .footer-links a:hover { color: #ffffff; }
+
+      @media (max-width: 980px) {
+        .manifesto-grid, .pillar-row, .pricing-split { grid-template-columns: 1fr; }
+        .p-col + .p-col { border-left: 0; border-top: 1px solid var(--line); }
+        .pillar-row.reverse .pillar-visual { order: 0; }
+        .nav-center { display: none; }
+        .mobile-menu-btn { display: inline-flex; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= SINGLE HIGH-CONTRAST MONOCHROME NAVBAR ================= -->
+    <header class="site-nav">
+      <a href="#ntox-splash" class="nav-brand">
+        <span class="nav-brand-mark">NTOX</span>
+        <span class="nav-brand-ver">v0.1.0</span>
+      </a>
+      <nav class="nav-center" aria-label="Main navigation">
+        <a href="#manifesto">The Shift</a>
+        <a href="#workspace">Workspace</a>
+        <a href="#pillars">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="./architecture.html">Technical Specs</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn" href="https://github.com/Ntooxx/ntox-ide" target="_blank" rel="noreferrer">
+          GitHub
+        </a>
+        <a
+          class="btn primary"
+          href="https://github.com/Ntooxx/ntox-ide/releases/latest/download/NTOX-0.1.0-win-x64-Setup.exe"
+        >
+          Download
+        </a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-drawer">
+          Menu
+        </button>
+      </div>
+    </header>
+
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+      <a href="#manifesto">The Shift</a>
+      <a href="#workspace">Workspace</a>
+      <a href="#pillars">How It Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="./architecture.html">Technical Specs</a>
+    </nav>
+
+    <!-- ================= EXACT NTOX WEBGL2 ECLIPSE HERO ================= -->
+    <section class="splash" id="ntox-splash" aria-label="NTOX Spatial IDE">
+      <canvas id="gl" class="launch-landscape"></canvas>
+      <div class="launch-grain"></div>
+
+      <div class="launch-copy">
+        <div class="launch-eyebrow">THE SPATIAL IDE FOR THE AI ERA</div>
+        <h1>NTOX</h1>
+        <p class="launch-headline">
+          Stop reading walls of code. Architect the system.
+        </p>
+        <p class="launch-subcopy">
+          Software is no longer typed line by line. See your entire project live, direct AI agents visually, and shape running apps in real time.
+        </p>
+      </div>
+
+      <div class="launch-bottom">
+        <div class="launch-dock">
+          <div class="launch-action-row">
+            <a
+              class="launch-cta-primary"
+              href="https://github.com/Ntooxx/ntox-ide/releases/latest/download/NTOX-0.1.0-win-x64-Setup.exe"
+            >
+              Download for Windows x64 <span>→</span>
+            </a>
+            <a class="launch-cta-secondary" href="#workspace">
+              Explore the Workspace
+            </a>
+            <a
+              class="launch-cta-secondary"
+              href="https://github.com/Ntooxx/ntox-ide"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Source on GitHub
+            </a>
+          </div>
+          <div class="launch-meta">
+            Open Source (Apache 2.0) · Local-First · Cloud or Offline Models · Zero Lock-In
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- ================= THE SHIFT (MANIFESTO) ================= -->
+      <section class="wrap" id="manifesto">
+        <div class="eyebrow">00 // THE SHIFT</div>
+        <div class="manifesto-grid">
+          <h2 class="manifesto-lead">
+            The text editor was built for a world where humans typed every line.
+            <span>In the age of AI agents, 40 open code tabs are the bottleneck.</span>
+          </h2>
+          <div class="manifesto-timeline">
+            <div class="era-item">
+              <div class="era-year">1995 — 2024</div>
+              <p>You wrote code character by character. Your IDE was a file tree and a text buffer.</p>
+            </div>
+            <div class="era-item">
+              <div class="era-year">THE BOLT-ON PHASE</div>
+              <p>AI was taped onto the side of old editors. Now you drown in diffs and burn credits tweaking pixels by chat.</p>
+            </div>
+            <div class="era-item now">
+              <div class="era-year">NTOX // SPATIAL ARCHITECTURE</div>
+              <p>You become the architect. See how modules connect, touch the live app to steer agents, and keep full control on your own machine.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= LIVE WORKSPACE SHOWCASE ================= -->
+      <section class="wrap section-border" id="workspace">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">01 // THE WORKSPACE</div>
+            <h2>Your architecture on the left. Your live software on the right.</h2>
+          </div>
+          <p>
+            Real captures from the desktop app. Switch views below or click the preview to inspect full-resolution.
+          </p>
+        </div>
+
+        <div class="viewport-shell">
+          <div class="viewport-bar">
+            <div class="vp-dots"><i></i><i></i><i></i></div>
+            <div class="vp-tabs" id="vp-tabs">
+              <button class="vp-tab active" data-shot="02">Spatial Map</button>
+              <button class="vp-tab" data-shot="05">Runs &amp; Swarm</button>
+              <button class="vp-tab" data-shot="06">Memory &amp; Skills</button>
+              <button class="vp-tab" data-shot="07">Ship &amp; Packages</button>
+              <button class="vp-tab" data-shot="04">60 FPS Live Tuner</button>
+            </div>
+            <span style="font-family:var(--mono);font-size:11px;color:var(--muted)">CLICK TO ZOOM</span>
+          </div>
+          <div class="vp-stage" id="vp-stage">
+            <img id="vp-img" src="./screenshots/02-spatial-deck.png" alt="NTOX Spatial IDE Workspace" />
+          </div>
+          <div class="vp-caption-bar">
+            <span id="vp-caption">Clean Spatial Neural Map — Frontend, Backend, MCP/Tools, Tests &amp; Policy Gate in one view.</span>
+            <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">ELECTRON DESKTOP RUNTIME</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 3 EDITORIAL PILLARS + PRECISION MONOCHROME SVGS ================= -->
+      <section class="wrap section-border" id="pillars">
+        <div class="pillars">
+          <!-- PILLAR 1: ARCHITECT VISUALLY -->
+          <div class="pillar-row">
+            <div class="pillar-copy">
+              <div class="pillar-index">PILLAR 01 // SPATIAL ARCHITECTURE</div>
+              <h3>Think in systems, not in 40 open tabs.</h3>
+              <p>
+                NTOX reads your repository locally and turns it into a live spatial map of modules, dependencies, and runtime states. Dive into any area to focus your AI agent strictly on what matters — or open the embedded code editor whenever you want direct control.
+              </p>
+              <ul class="pillar-points">
+                <li>Maps Frontend, Backend, Tools, and Tests automatically before any AI call</li>
+                <li>Scope agent conversations to a single module so it never breaks unrelated code</li>
+                <li>Inspect live state machines and click any transition to rewrite that logic</li>
+              </ul>
+            </div>
+            <div class="pillar-visual">
+              <!-- SVG 01: 3D Isometric Extruded Spatial Architecture Matrix -->
+              <svg viewBox="0 0 540 360" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="s1Glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28" />
+                    <stop offset="45%" stop-color="#ffffff" stop-opacity="0.07" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="isoTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1b1c22" />
+                    <stop offset="100%" stop-color="#0b0c10" />
+                  </linearGradient>
+                  <linearGradient id="isoLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#111217" />
+                    <stop offset="100%" stop-color="#060608" />
+                  </linearGradient>
+                  <linearGradient id="isoRight" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#090a0d" />
+                    <stop offset="100%" stop-color="#030305" />
+                  </linearGradient>
+                  <filter id="softBlur" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="5" />
+                  </filter>
+                </defs>
+
+                <!-- Subtle isometric floor grid -->
+                <g stroke="rgba(255,255,255,0.045)" stroke-width="1">
+                  <line x1="20" y1="180" x2="520" y2="180" />
+                  <line x1="270" y1="20" x2="270" y2="340" />
+                  <line x1="70" y1="70" x2="470" y2="290" />
+                  <line x1="470" y1="70" x2="70" y2="290" />
+                  <ellipse cx="270" cy="180" rx="220" ry="120" fill="none" stroke-dasharray="2 6" />
+                  <ellipse cx="270" cy="180" rx="140" ry="76" fill="none" stroke="rgba(255,255,255,0.07)" />
+                </g>
+
+                <!-- Dependency Conduits + Animated Light Pulses -->
+                <g fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2">
+                  <path id="c1" d="M270 180 L118 96" />
+                  <path id="c2" d="M270 180 L422 96" />
+                  <path id="c3" d="M270 180 L118 264" />
+                  <path id="c4" d="M270 180 L422 264" />
+                </g>
+                <g fill="#ffffff">
+                  <circle r="2.5"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#c1" /></animateMotion></circle>
+                  <circle r="2.5"><animateMotion dur="4.1s" repeatCount="indefinite"><mpath href="#c2" /></animateMotion></circle>
+                  <circle r="2.5"><animateMotion dur="3.8s" repeatCount="indefinite"><mpath href="#c3" /></animateMotion></circle>
+                  <circle r="2.5"><animateMotion dur="4.5s" repeatCount="indefinite"><mpath href="#c4" /></animateMotion></circle>
+                </g>
+
+                <!-- PLATFORM 1: FRONTEND (Top-Left) -->
+                <g transform="translate(118,96)">
+                  <polygon points="0,-28 54,0 0,28 -54,0" fill="url(#isoTop)" stroke="rgba(255,255,255,0.42)" stroke-width="1" />
+                  <polygon points="-54,0 0,28 0,38 -54,10" fill="url(#isoLeft)" stroke="rgba(255,255,255,0.16)" stroke-width="0.8" />
+                  <polygon points="54,0 0,28 0,38 54,10" fill="url(#isoRight)" stroke="rgba(255,255,255,0.12)" stroke-width="0.8" />
+                  <!-- Mini 3D module cubes -->
+                  <polygon points="-16,-8 0,-16 16,-8 0,0" fill="#23252e" stroke="rgba(255,255,255,0.65)" stroke-width="0.8" />
+                  <polygon points="-16,-8 0,0 0,10 -16,2" fill="#121319" stroke="rgba(255,255,255,0.22)" stroke-width="0.7" />
+                  <polygon points="16,-8 0,0 0,10 16,2" fill="#090a0e" stroke="rgba(255,255,255,0.16)" stroke-width="0.7" />
+                  <text x="0" y="-38" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="1.6">FRONTEND</text>
+                </g>
+
+                <!-- PLATFORM 2: BACKEND (Top-Right) -->
+                <g transform="translate(422,96)">
+                  <polygon points="0,-28 54,0 0,28 -54,0" fill="url(#isoTop)" stroke="rgba(255,255,255,0.42)" stroke-width="1" />
+                  <polygon points="-54,0 0,28 0,38 -54,10" fill="url(#isoLeft)" stroke="rgba(255,255,255,0.16)" stroke-width="0.8" />
+                  <polygon points="54,0 0,28 0,38 54,10" fill="url(#isoRight)" stroke="rgba(255,255,255,0.12)" stroke-width="0.8" />
+                  <!-- Stacked server prism -->
+                  <polygon points="-14,-14 0,-21 14,-14 0,-7" fill="#272933" stroke="rgba(255,255,255,0.72)" stroke-width="0.8" />
+                  <polygon points="-14,-14 0,-7 0,11 -14,4" fill="#14151c" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" />
+                  <polygon points="14,-14 0,-7 0,11 14,4" fill="#090a0e" stroke="rgba(255,255,255,0.16)" stroke-width="0.7" />
+                  <text x="0" y="-38" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="1.6">BACKEND</text>
+                </g>
+
+                <!-- PLATFORM 3: MCP / TOOLS (Bottom-Left) -->
+                <g transform="translate(118,264)">
+                  <polygon points="0,-28 54,0 0,28 -54,0" fill="url(#isoTop)" stroke="rgba(255,255,255,0.42)" stroke-width="1" />
+                  <polygon points="-54,0 0,28 0,38 -54,10" fill="url(#isoLeft)" stroke="rgba(255,255,255,0.16)" stroke-width="0.8" />
+                  <polygon points="54,0 0,28 0,38 54,10" fill="url(#isoRight)" stroke="rgba(255,255,255,0.12)" stroke-width="0.8" />
+                  <circle cx="0" cy="-2" r="10" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="1" />
+                  <circle cx="0" cy="-2" r="3" fill="#ffffff" />
+                  <text x="0" y="56" text-anchor="middle" fill="#d4d4d8" font-family="'Geist Mono', 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="1.6">MCP / TOOLS</text>
+                </g>
+
+                <!-- PLATFORM 4: BEHAVIOR & TESTS (Bottom-Right) -->
+                <g transform="translate(422,264)">
+                  <polygon points="0,-28 54,0 0,28 -54,0" fill="url(#isoTop)" stroke="rgba(255,255,255,0.42)" stroke-width="1" />
+                  <polygon points="-54,0 0,28 0,38 -54,10" fill="url(#isoLeft)" stroke="rgba(255,255,255,0.16)" stroke-width="0.8" />
+                  <polygon points="54,0 0,28 0,38 54,10" fill="url(#isoRight)" stroke="rgba(255,255,255,0.12)" stroke-width="0.8" />
+                  <path d="M-12,-2 L-3,6 L14,-10" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="0" y="56" text-anchor="middle" fill="#d4d4d8" font-family="'Geist Mono', 'JetBrains Mono', monospace" font-size="9.5" letter-spacing="1.6">VERIFIER</text>
+                </g>
+
+                <!-- CENTRAL LUMINOUS CORE HUB -->
+                <circle cx="270" cy="180" r="72" fill="url(#s1Glow)" />
+                <circle cx="270" cy="180" r="34" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" filter="url(#softBlur)" />
+                <ellipse cx="270" cy="180" rx="54" ry="20" fill="none" stroke="rgba(255,255,255,0.34)" transform="rotate(-20 270 180)" />
+                <ellipse cx="270" cy="180" rx="54" ry="20" fill="none" stroke="rgba(255,255,255,0.16)" transform="rotate(20 270 180)" />
+                <circle cx="270" cy="180" r="26" fill="#030305" stroke="#ffffff" stroke-width="1.6" />
+                <text x="270" y="184" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', 'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="2.2">NTOX</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- PILLAR 2: DIRECT MANIPULATION -->
+          <div class="pillar-row reverse">
+            <div class="pillar-copy">
+              <div class="pillar-index">PILLAR 02 // DIRECT MANIPULATION</div>
+              <h3>Point at what you see. Shape it live at 60 FPS.</h3>
+              <p>
+                Why write three paragraphs describing a layout bug or pay an AI ten times to tweak an animation speed? Click directly on any element in your live app to lock the exact source — or drag real-time sliders and write the result straight back to code at zero token cost.
+              </p>
+              <ul class="pillar-points">
+                <li>Click any UI element or canvas region to target it with zero file hunting</li>
+                <li>Live 60 FPS sliders for colors, physics, and timings — synced deterministically to code</li>
+                <li>Instant console error radar turns crashes into a one-click fix</li>
+              </ul>
+            </div>
+            <div class="pillar-visual">
+              <!-- SVG 02: Optical Pick Reticle + 60 FPS Oscilloscope & Hardware Faders -->
+              <svg viewBox="0 0 540 360" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="glassPane" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#111218" />
+                    <stop offset="100%" stop-color="#050507" />
+                  </linearGradient>
+                  <linearGradient id="faderCap" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#a1a1aa" />
+                  </linearGradient>
+                  <radialGradient id="reticleGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <!-- Left: Live Viewport Frame -->
+                <rect x="24" y="26" width="286" height="308" rx="8" fill="url(#glassPane)" stroke="rgba(255,255,255,0.24)" />
+                <line x1="24" y1="58" x2="310" y2="58" stroke="rgba(255,255,255,0.12)" />
+                <circle cx="44" cy="42" r="3" fill="rgba(255,255,255,0.45)" />
+                <circle cx="56" cy="42" r="3" fill="rgba(255,255,255,0.22)" />
+                <circle cx="68" cy="42" r="3" fill="rgba(255,255,255,0.12)" />
+                <text x="294" y="45" text-anchor="end" fill="rgba(255,255,255,0.55)" font-family="'Geist Mono', 'JetBrains Mono', monospace" font-size="9" letter-spacing="1.2">LIVE · 60 FPS</text>
+
+                <!-- Wireframe 3D Orbital Wave inside Viewport -->
+                <g transform="translate(167,188)" fill="none">
+                  <circle r="76" fill="url(#reticleGlow)" />
+                  <ellipse rx="84" ry="30" stroke="rgba(255,255,255,0.18)" transform="rotate(-18)" />
+                  <ellipse rx="84" ry="30" stroke="rgba(255,255,255,0.28)" transform="rotate(18)" />
+                  <ellipse rx="62" ry="22" stroke="rgba(255,255,255,0.45)" />
+                  <!-- Precision Optical Targeting Reticle -->
+                  <circle r="44" stroke="rgba(255,255,255,0.72)" stroke-width="1.2" stroke-dasharray="18 8 4 8" />
+                  <line x1="-68" y1="0" x2="-16" y2="0" stroke="rgba(255,255,255,0.55)" />
+                  <line x1="16" y1="0" x2="68" y2="0" stroke="rgba(255,255,255,0.55)" />
+                  <line x1="0" y1="-68" x2="0" y2="-16" stroke="rgba(255,255,255,0.55)" />
+                  <line x1="0" y1="16" x2="0" y2="68" stroke="rgba(255,255,255,0.55)" />
+                  <circle r="3.5" fill="#ffffff" />
+                  <!-- Corner L-brackets -->
+                  <path d="M-54 -42 L-54 -54 L-42 -54 M42 -54 L54 -54 L54 -42 M-54 42 L-54 54 L-42 54 M42 54 L54 54 L54 42" stroke="#ffffff" stroke-width="1.6" />
+                </g>
+                <rect x="44" y="294" width="136" height="22" rx="3" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.24)" />
+                <text x="112" y="308" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', 'JetBrains Mono', monospace" font-size="9" letter-spacing="1">PICK LOCKED · 0 TOK</text>
+
+                <!-- Right: Precision Hardware Tuner Console -->
+                <rect x="330" y="26" width="186" height="308" rx="8" fill="#07070a" stroke="rgba(255,255,255,0.28)" />
+                <text x="348" y="50" fill="#ffffff" font-family="'Geist Mono', 'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.6">LIVE TUNER</text>
+                <line x1="348" y1="62" x2="498" y2="62" stroke="rgba(255,255,255,0.12)" />
+
+                <!-- Mini Oscilloscope Wave -->
+                <rect x="348" y="74" width="150" height="44" rx="4" fill="#030305" stroke="rgba(255,255,255,0.12)" />
+                <path d="M356 96 Q374 78, 392 96 T428 96 T464 96 T490 96" fill="none" stroke="#ffffff" stroke-width="1.5" />
+
+                <!-- Hardware Faders -->
+                <g font-family="'Geist Mono', 'JetBrains Mono', monospace" font-size="9.5" fill="rgba(255,255,255,0.68)">
+                  <text x="348" y="144">ORBIT SPEED</text>
+                  <text x="498" y="144" text-anchor="end" fill="#ffffff">1.15</text>
+                  <rect x="348" y="153" width="150" height="4" rx="2" fill="rgba(255,255,255,0.14)" />
+                  <rect x="348" y="153" width="96" height="4" rx="2" fill="#ffffff" />
+                  <rect x="440" y="147" width="10" height="16" rx="2" fill="url(#faderCap)" />
+
+                  <text x="348" y="192">RING TILT</text>
+                  <text x="498" y="192" text-anchor="end" fill="#ffffff">0.42</text>
+                  <rect x="348" y="201" width="150" height="4" rx="2" fill="rgba(255,255,255,0.14)" />
+                  <rect x="348" y="201" width="64" height="4" rx="2" fill="#ffffff" />
+                  <rect x="408" y="195" width="10" height="16" rx="2" fill="url(#faderCap)" />
+
+                  <text x="348" y="240">GLOW RADIUS</text>
+                  <text x="498" y="240" text-anchor="end" fill="#ffffff">14.0</text>
+                  <rect x="348" y="249" width="150" height="4" rx="2" fill="rgba(255,255,255,0.14)" />
+                  <rect x="348" y="249" width="118" height="4" rx="2" fill="#ffffff" />
+                  <rect x="462" y="243" width="10" height="16" rx="2" fill="url(#faderCap)" />
+                </g>
+
+                <!-- Sync to Code Action -->
+                <rect x="348" y="284" width="150" height="32" rx="4" fill="#ffffff" />
+                <text x="423" y="304" text-anchor="middle" fill="#000000" font-family="'Geist Mono', 'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.2">SYNC TO CODE</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- PILLAR 3: SOVEREIGNTY & INTELLIGENT ROUTING -->
+          <div class="pillar-row">
+            <div class="pillar-copy">
+              <div class="pillar-index">PILLAR 03 // SOVEREIGN RUNTIME</div>
+              <h3>Any model. Local-first. Built to protect your machine.</h3>
+              <p>
+                Never get trapped inside a closed cloud subscription. Run free offline models via Ollama or LM Studio, plug in your own OpenRouter key, or let NTOX route each task to the right model tier automatically — keeping costs down while fail-closed guards and 1-click Rewind protect every edit.
+              </p>
+              <ul class="pillar-points">
+                <li>Smart model routing cuts wasted token spend dramatically with hard per-run caps</li>
+                <li>Fail-closed Policy Gate blocks destructive commands with tamper-evident audit logs</li>
+                <li>Optional Docker sandbox, automatic syntax checks, and instant 1-click Rewind</li>
+              </ul>
+            </div>
+            <div class="pillar-visual">
+              <!-- SVG 03: Sovereign Multi-Model Routing & Fail-Closed Vault -->
+              <svg viewBox="0 0 540 360" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="vaultGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="shieldFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#181920" />
+                    <stop offset="100%" stop-color="#050508" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Concentric security radar rings -->
+                <g fill="none" stroke="rgba(255,255,255,0.08)">
+                  <circle cx="270" cy="180" r="142" />
+                  <circle cx="270" cy="180" r="106" stroke-dasharray="3 6" />
+                </g>
+
+                <!-- Fiber-optic Bézier conduits -->
+                <g fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.3">
+                  <path id="r1" d="M138 92 C188 92, 192 158, 224 168" />
+                  <path id="r2" d="M138 180 L220 180" />
+                  <path id="r3" d="M138 268 C188 268, 192 202, 224 192" />
+                  <path id="r4" d="M320 180 L386 180" />
+                </g>
+                <!-- Animated routing pulses -->
+                <g fill="#ffffff">
+                  <circle r="2.6"><animateMotion dur="3.0s" repeatCount="indefinite"><mpath href="#r1" /></animateMotion></circle>
+                  <circle r="2.6"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#r2" /></animateMotion></circle>
+                  <circle r="2.6"><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#r3" /></animateMotion></circle>
+                  <circle r="2.8"><animateMotion dur="2.0s" repeatCount="indefinite"><mpath href="#r4" /></animateMotion></circle>
+                </g>
+
+                <!-- Left: 3 Model Runtime Nodes -->
+                <g font-family="'Geist Mono', 'JetBrains Mono', monospace">
+                  <rect x="26" y="70" width="112" height="44" rx="5" fill="#090a0e" stroke="rgba(255,255,255,0.3)" />
+                  <circle cx="42" cy="92" r="3" fill="#ffffff" />
+                  <text x="54" y="89" fill="#ffffff" font-size="9.5" font-weight="700">LOCAL AI</text>
+                  <text x="54" y="102" fill="#9ca3af" font-size="8">Ollama · LM Studio</text>
+
+                  <rect x="26" y="158" width="112" height="44" rx="5" fill="#0d0e14" stroke="rgba(255,255,255,0.58)" />
+                  <circle cx="42" cy="180" r="3" fill="#ffffff" />
+                  <text x="54" y="177" fill="#ffffff" font-size="9.5" font-weight="700">OPENROUTER</text>
+                  <text x="54" y="190" fill="#9ca3af" font-size="8">Smart Auto-Route</text>
+
+                  <rect x="26" y="246" width="112" height="44" rx="5" fill="#090a0e" stroke="rgba(255,255,255,0.3)" />
+                  <circle cx="42" cy="268" r="3" fill="#ffffff" />
+                  <text x="54" y="265" fill="#ffffff" font-size="9.5" font-weight="700">CUSTOM API</text>
+                  <text x="54" y="278" fill="#9ca3af" font-size="8">OpenAI-Compatible</text>
+                </g>
+
+                <!-- Center: Double-Bevel Fail-Closed Policy Vault -->
+                <circle cx="270" cy="180" r="76" fill="url(#vaultGlow)" />
+                <path d="M270 112 L322 132 V186 C322 222 298 244 270 256 C242 244 218 222 218 186 V132 Z" fill="url(#shieldFill)" stroke="#ffffff" stroke-width="1.8" />
+                <path d="M270 124 L310 140 V184 C310 212 292 230 270 240 C248 230 230 212 230 184 V140 Z" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+                <path d="M254 182 L265 193 L288 168" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="270" y="280" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="'Geist Mono', 'JetBrains Mono', monospace" font-size="9" letter-spacing="1.6">POLICY GATE · SHA-256</text>
+
+                <!-- Right: Verified Output Stack -->
+                <g font-family="'Geist Mono', 'JetBrains Mono', monospace">
+                  <rect x="386" y="108" width="128" height="40" rx="5" fill="#090a0e" stroke="rgba(255,255,255,0.22)" />
+                  <text x="402" y="132" fill="#d4d4d8" font-size="9">SANDBOX · ISOLATED</text>
+
+                  <rect x="386" y="160" width="128" height="40" rx="5" fill="#101118" stroke="#ffffff" stroke-width="1.3" />
+                  <text x="402" y="184" fill="#ffffff" font-size="9.5" font-weight="700">SYNTAX · VERIFIED</text>
+
+                  <rect x="386" y="212" width="128" height="40" rx="5" fill="#090a0e" stroke="rgba(255,255,255,0.22)" />
+                  <text x="402" y="236" fill="#d4d4d8" font-size="9">1-CLICK · REWIND</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PRICING ================= -->
+      <section class="wrap section-border" id="pricing">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">02 // OPEN CORE PRICING</div>
+            <h2>Free forever on your machine.</h2>
+          </div>
+          <p>
+            The desktop IDE is Apache 2.0 open source. Bring your own key or offline models for €0, or top up managed credits for zero setup.
+          </p>
+        </div>
+
+        <div class="pricing-split">
+          <div class="p-col">
+            <div class="p-col-eyebrow">OPEN CORE · BYOK / LOCAL</div>
+            <h3>Free Forever</h3>
+            <p class="p-sub">The complete spatial IDE running locally on your machine with zero lock-in.</p>
+            <div class="price">€0 <small>forever</small></div>
+            <ul class="feats">
+              <li>Full NTOX Desktop App (Apache 2.0)</li>
+              <li>Bring your own OpenRouter or OpenAI-compatible key</li>
+              <li>100% Offline Ollama &amp; LM Studio support</li>
+              <li>Spatial Map, Surgical Pick &amp; 60 FPS Live Tuner</li>
+              <li>Policy Gate, Docker Sandbox &amp; 1-Click Rewind</li>
+            </ul>
+            <a
+              class="btn"
+              href="https://github.com/Ntooxx/ntox-ide/releases/latest/download/NTOX-0.1.0-win-x64-Setup.exe"
+            >
+              Download Free
+            </a>
+          </div>
+
+          <div class="p-col">
+            <div class="p-col-eyebrow">COMING SOON · MANAGED GATEWAY</div>
+            <h3>Credits &amp; Pro</h3>
+            <p class="p-sub">Hosted pay-as-you-go gateway is in final deployment. Use Open Core (€0) today with OpenRouter or local models.</p>
+            <div class="price">€10 <small>planned · or €15/mo Pro</small></div>
+            <ul class="feats">
+              <li>Zero API key setup once hosted gateway launches</li>
+              <li>Automatic routing &amp; hard per-run spending caps</li>
+              <li>Non-expiring credits &amp; transparent usage telemetry</li>
+              <li>Self-hostable gateway source included in <code>/gateway</code></li>
+            </ul>
+            <a
+              class="btn"
+              href="./architecture.html"
+            >
+              Inspect Gateway Source
+            </a>
+          </div>
+        </div>
+
+        <div class="tech-bridge">
+          <div>
+            <h4>Want the engineering deep-dive?</h4>
+            <p>
+              Inspect the ASCII execution pipeline, SHA-256 hash-chained policy audit, Docker sandbox hardening, 17+ agent tools, MCP Proxy, and the 41 unit + 17 E2E test suite.
+            </p>
+          </div>
+          <a class="btn" href="./architecture.html">Read Technical Specs →</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <span>NTOX IDE · v0.1.0 PUBLIC BETA · APACHE LICENSE 2.0 · © 2026 NTOX</span>
+        <div class="footer-links">
+          <a href="#manifesto">The Shift</a>
+          <a href="#workspace">Workspace</a>
+          <a href="#pricing">Pricing</a>
+          <a href="./architecture.html">Technical Specs</a>
+          <a href="https://github.com/Ntooxx/ntox-ide" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+      <img id="lightbox-img" src="" alt="Full resolution preview" />
+    </div>
+
+    <!-- ================= EXACT NTOX WEBGL2 ECLIPSE SHADER ================= -->
+    <script>
+      (() => {
+        "use strict";
+        const canvas = document.getElementById("gl");
+        if (!canvas) return;
+        const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+        let reduced = motionPreference.matches;
+        const coarse = matchMedia("(pointer: coarse)").matches;
+        const fallback = () => document.documentElement.classList.add("no-gl");
+
+        let gl = null;
+        try {
+          gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" });
+        } catch { gl = null; }
+        if (!gl) { fallback(); return; }
+
+        const VS = `#version 300 es
+        void main(){
+          vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
+          gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+        }`;
+
+        const FS = `#version 300 es
+        precision highp float;
+        uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform float uSeed;
+        out vec4 fragColor;
+        #define PLANET_R 0.378
+        #define PLANET_CY 0.462
+        #define HORIZON_BASE 0.395
+        #define RIM_SHARP 750.0
+        #define RIM_SOFT 140.0
+        #define HALO_FAST 22.0
+        #define HALO_SLOW 6.0
+        #define HZ_GLOW_W 110.0
+        #define RIM_GLOW_W 55.0
+        #define GLOW_DECAY 55.0
+        #define STAR_GRID 80.0
+        #define DUST_GRID 150.0
+        #define REF_H 941.0
+        #define GRAIN 0.012
+        #define VIGNETTE 0.95
+        #define WATER_BRANCH_MIN -0.010
+        const vec3 BASE_LUMA = vec3(0.00006, 0.00007, 0.0001);
+        const mat2 ROT = mat2(0.80, 0.60, -0.60, 0.80);
+        float hash21(vec2 p){ vec3 p3=fract(vec3(p.xyx)*0.1031); p3+=dot(p3,p3.yzx+33.33); return fract((p3.x+p3.y)*p3.z); }
+        vec2 hash22(vec2 p){ vec3 p3=fract(vec3(p.xyx)*vec3(0.1031,0.1030,0.0973)); p3+=dot(p3,p3.yzx+33.33); return fract((p3.xx+p3.yz)*p3.zy); }
+        float gnoise(vec2 p){ vec2 i=floor(p),f=fract(p); vec2 u=f*f*f*(f*(f*6.0-15.0)+10.0); float a=dot(hash22(i)*2.0-1.0,f); float b=dot(hash22(i+vec2(1,0))*2.0-1.0,f-vec2(1,0)); float c=dot(hash22(i+vec2(0,1))*2.0-1.0,f-vec2(0,1)); float d=dot(hash22(i+vec2(1,1))*2.0-1.0,f-vec2(1,1)); return mix(mix(a,b,u.x),mix(c,d,u.x),u.y)*0.5+0.5; }
+        float fbm(vec2 p,int oct){ float s=0.0,a=0.5,n=0.0; for(int i=0;i<6;i++){ if(i>=oct) break; s+=a*gnoise(p); n+=a; a*=0.5; p=ROT*p*2.03; } return s/n; }
+        float horizon(float xn,float t){ float k=xn<0.0?0.172:0.140; float e=smoothstep(0.10,1.0,abs(xn)); return HORIZON_BASE+k*e+(fbm(vec2(xn*1.7+t*0.02,2.3),3)-0.5)*0.04*(0.25+e); }
+        vec3 skyColor(vec2 uv,vec2 p,vec2 mP){
+          vec2 c=p-vec2(0.0,PLANET_CY)-(uMouse-0.5)*0.03; float d=length(c); float dd=d-PLANET_R; vec3 col=vec3(0.0);
+          float ang=atan(c.y,c.x); float rimI=clamp(0.5+0.5*cos(ang-atan(mP.y-PLANET_CY,mP.x)),0.0,1.0);
+          rimI=0.10+0.90*pow(rimI,1.5); rimI*=0.92+0.16*gnoise(vec2(cos(ang),sin(ang))*2.0+1.3);
+          float out_=smoothstep(PLANET_R-0.0015,PLANET_R+0.0015,d);
+          float rim=exp(-pow(dd*RIM_SHARP,2.0))*3.0+exp(-pow(dd*RIM_SOFT,2.0))*0.28;
+          float halo=exp(-max(dd,0.0)*HALO_FAST)*0.014+exp(-max(dd,0.0)*HALO_SLOW)*0.0016;
+          col+=vec3(0.92,0.95,1.0)*(rim*rimI*(1.0+0.06*sin(uTime*1.3))+halo*(0.4+rimI)*out_*(1.0+0.25*sin(uTime*0.9)));
+          float inside=1.0-out_; float limb=exp(-max(-dd,0.0)*38.0);
+          col+=vec3(0.7,0.76,0.9)*inside*(limb*0.022*rimI+fbm(c*5.0+3.0,4)*0.0035*(0.4+limb));
+          float mask=smoothstep(PLANET_R*1.05,PLANET_R*1.3,d)*smoothstep(0.50,0.62,uv.y);
+          vec2 sp=(p-(uMouse-0.5)*0.05)*STAR_GRID; vec2 ip=floor(sp),fp=fract(sp); float h=hash21(ip);
+          float pa=smoothstep(0.9965,0.998,h); vec2 o=hash22(ip+3.7)*0.6+0.2; float tw=0.6+0.4*sin(uTime*1.6+h*90.0);
+          vec2 sw=(ip+o)/STAR_GRID+(uMouse-0.5)*0.05-mP; float bst=exp(-dot(sw,sw)*22.0);
+          col+=vec3(0.85,0.9,1.0)*pa*exp(-dot(fp-o,fp-o)*300.0/(1.0+3.0*bst))*tw*(0.3+0.7*h)*0.5*(1.0+6.0*bst)*mask;
+          vec2 gd=p-mP; col+=vec3(0.6,0.7,1.0)*exp(-dot(gd,gd)*90.0)*0.014*out_;
+          vec2 spD=(vec2(p.x+uTime*0.008,p.y)-(uMouse-0.5)*0.02)*DUST_GRID; vec2 iD=floor(spD),fD=fract(spD);
+          float hD=hash21(iD+41.7); float paD=smoothstep(0.9955,0.998,hD); vec2 oD=hash22(iD+9.1)*0.6+0.2;
+          float twD=0.5+0.5*sin(uTime*3.2+hD*200.0);
+          col+=vec3(0.8,0.88,1.0)*paD*exp(-dot(fD-oD,fD-oD)*420.0)*twD*0.4*mask;
+          float mist=smoothstep(0.50,0.78,fbm(p*vec2(1.6,2.2)+vec2(uTime*0.03,-uTime*0.012),4));
+          col+=vec3(0.55,0.63,0.88)*mist*0.016*out_*smoothstep(0.5,0.85,uv.y)*(0.6+0.4*sin(uTime*0.5));
+          return col;
+        }
+        float swell(vec2 q){ vec2 b=q*vec2(0.30,0.45); vec2 r=q+(vec2(fbm(b+vec2(0.0,uTime*0.05),3),fbm(b+vec2(5.2,1.3-uTime*0.04),3))-0.5)*2.2; return fbm(vec2(r.x*0.22,r.y*0.9),4); }
+        float fil(vec2 r,vec2 fr,float wpx,float off,float amp){ float n=gnoise(vec2(r.x*fr.x+off*3.1,r.y*fr.y+uTime*0.05*(1.0+off*0.3)))-0.5; float fw=max(fwidth(n),1e-4); float px=abs(n)/fw/(wpx*uRes.y/REF_H); float ln=exp(-px*px); float dens=1.0-smoothstep(0.012,0.06,fw); float v=smoothstep(0.15,0.85,gnoise(vec2(r.x*0.5+off,r.y*0.8+off*2.0))); return ln*dens*amp*(0.04+0.96*v*v); }
+        float filaments(vec2 q){ vec2 w=q*vec2(0.4,0.9); vec2 wp=vec2(gnoise(w),gnoise(w+7.1))-0.5; vec2 qs=vec2(q.x+q.y*0.55,q.y); float f=0.0; f+=fil(q+wp*0.9,vec2(0.10,1.3),0.9,0.0,0.95); f+=fil(q+wp*0.8,vec2(0.28,3.6),0.8,3.0,0.80); f+=fil(q+wp*0.6,vec2(0.70,9.0),0.7,6.0,0.60); f+=fil(q+wp*0.7,vec2(0.20,2.2),0.8,9.0,0.70); f+=fil(qs+wp*0.8,vec2(0.12,1.7),0.8,12.0,0.80); return f; }
+        vec3 waterColor(vec2 p,float xn,float w,vec2 mP){
+          float zz=1.0/(max(w,0.0)*3.0+0.04); vec2 q=vec2(p.x*zz*0.5,zz*0.55); float h=swell(q);
+          vec2 g=vec2(dFdx(h),dFdy(h))*uRes/300.0; g/=(1.0+length(g)*2.0); vec3 n=normalize(vec3(-g.x,-g.y,0.42));
+          vec3 L=normalize(vec3(-p.x*0.6,0.85,0.6)); vec3 Hv=normalize(L+vec3(0.0,0.0,1.0));
+          float detailFade=smoothstep(0.0,0.03,w); float spec=pow(max(dot(n,Hv),0.0),46.0)*detailFade;
+          float crest=filaments(q)*1.5*smoothstep(0.004,0.05,w); float body=smoothstep(0.3,0.8,h)*detailFade;
+          float m=(0.04+0.96*exp(-w*4.0))*(0.30+0.70*exp(-xn*xn*1.8))*(0.45+1.20*pow(h,1.6))*(1.00+0.90*exp(-pow((p.x-mP.x)*2.2,2.0)));
+          vec3 wc=vec3(crest+spec*0.3+body*0.015)*m;
+          float ex=exp(-pow((abs(p.x)-PLANET_R*0.99)*9.0,2.0)); float sn=gnoise(vec2(p.x*4.0,w*16.0+uTime*0.3));
+          float st=ex*exp(-w*3.2)*smoothstep(0.35,0.8,sn+0.1)*(0.15+3.0*min(crest,1.0))*smoothstep(0.0,0.03,w);
+          wc+=vec3(1.0)*st*2.0+vec3(0.8,0.86,1.0)*pow(h,3.0)*0.035*m;
+          float ex2=exp(-pow(p.x*3.5,2.0))*exp(-w*7.0);
+          wc+=vec3(0.8,0.85,1.0)*ex2*smoothstep(0.5,0.9,gnoise(vec2(p.x*45.0,w*5.0)))*0.12;
+          return wc;
+        }
+        vec3 horizonGlow(vec2 p,float xn,float w,float under,float above){
+          float hzSparkle=0.55+0.9*gnoise(vec2(p.x*18.0,uTime*0.4));
+          float hb=exp(-pow(w*HZ_GLOW_W,2.0))*(0.18+0.82*exp(-pow((abs(p.x)-0.30)*2.8,2.0)))*hzSparkle;
+          float rb=exp(-pow((abs(p.x)-PLANET_R)*20.0,2.0))*exp(-pow(w*RIM_GLOW_W,2.0));
+          vec3 col=vec3(hb*0.3*under+rb*1.6);
+          col+=vec3(0.55,0.62,0.8)*exp(-max(-w,0.0)*GLOW_DECAY)*0.02*(0.3+exp(-xn*xn*2.0))*above;
+          return col;
+        }
+        vec3 post(vec3 col,vec2 uv){
+          col*=1.0-0.12*smoothstep(0.16,0.0,uv.y); col*=1.05;
+          col=clamp((col*(2.51*col+0.03))/(col*(2.43*col+0.59)+0.14),0.0,1.0);
+          vec2 dir=uv-0.5; col*=1.0-dot(dir,dir)*VIGNETTE;
+          col=pow(col,vec3(1.0/2.2)); col*=vec3(0.985,0.995,1.012);
+          col+=(hash21(gl_FragCoord.xy+uSeed)-0.5)*GRAIN;
+          return col;
+        }
+        void main(){
+          vec2 uv=gl_FragCoord.xy/uRes; float ar=uRes.x/uRes.y; vec2 p=vec2((uv.x-0.5)*ar,uv.y);
+          float xn=(uv.x-0.5)*2.0; vec2 mP=vec2((uMouse.x-0.5)*ar,uMouse.y);
+          float H=horizon(xn,uTime); float w=H-uv.y; float below=smoothstep(-0.003,0.004,w); float above=1.0-below;
+          float under=1.0-0.55*exp(-pow(p.x/(PLANET_R*0.85),2.0))*exp(-w*2.2);
+          vec3 col=BASE_LUMA;
+          if(above>0.0) col+=skyColor(uv,p,mP)*above;
+          vec3 wc=vec3(0.0); if(w>WATER_BRANCH_MIN) wc=waterColor(p,xn,w,mP);
+          col+=wc*below*0.5*under; col+=horizonGlow(p,xn,w,under,above);
+          fragColor=vec4(post(col,uv),1.0);
+        }`;
+
+        function compile(type, src) {
+          const s = gl.createShader(type);
+          gl.shaderSource(s, src);
+          gl.compileShader(s);
+          if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error("shader failed");
+          return s;
+        }
+        let U;
+        try {
+          const p = gl.createProgram();
+          gl.attachShader(p, compile(gl.VERTEX_SHADER, VS));
+          gl.attachShader(p, compile(gl.FRAGMENT_SHADER, FS));
+          gl.linkProgram(p);
+          if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error("link failed");
+          gl.useProgram(p);
+          U = { uRes: gl.getUniformLocation(p, "uRes"), uTime: gl.getUniformLocation(p, "uTime"), uMouse: gl.getUniformLocation(p, "uMouse"), uSeed: gl.getUniformLocation(p, "uSeed") };
+        } catch { fallback(); return; }
+
+        let cssW = canvas.clientWidth || innerWidth, cssH = canvas.clientHeight || innerHeight, scale = 1;
+        function syncSize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, coarse ? 1.75 : 2.25) * scale;
+          const w = Math.max(1, Math.round(cssW * dpr)), h = Math.max(1, Math.round(cssH * dpr));
+          if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+          return [w, h];
+        }
+        function measure() { cssW = canvas.clientWidth || innerWidth; cssH = canvas.clientHeight || innerHeight; syncSize(); }
+        syncSize();
+        if ("ResizeObserver" in window) new ResizeObserver(measure).observe(canvas);
+        else addEventListener("resize", measure);
+
+        let t = 0, last = performance.now(), tm = [0.38, 0.85], sm = [0.38, 0.85], moved = -1e9, inView = true, rafId = 0, frames = 0, acc = 0, seedN = 0;
+        const setM = (e) => { tm = [e.clientX / innerWidth, 1 - e.clientY / innerHeight]; moved = performance.now(); sync(); };
+        addEventListener("pointermove", setM);
+        addEventListener("pointerdown", setM);
+
+        function draw(now) {
+          const dtMs = now - last, dt = Math.min(dtMs / 1000, 0.05); last = now;
+          if (!reduced) t += dt;
+          const size = syncSize();
+          gl.viewport(0, 0, size[0], size[1]);
+          gl.uniform2f(U.uRes, size[0], size[1]);
+          gl.uniform1f(U.uTime, t * 0.5);
+          if (now - moved > 4000) tm = [0.5 + 0.2 * Math.sin(t * 0.2), 0.72 + 0.13 * Math.cos(t * 0.17)];
+          const k = 1 - Math.pow(0.001, dt);
+          sm[0] += (tm[0] - sm[0]) * k; sm[1] += (tm[1] - sm[1]) * k;
+          gl.uniform2f(U.uMouse, sm[0], sm[1]);
+          gl.uniform1f(U.uSeed, (seedN++ % 64) * 17.0);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+          if (!reduced) {
+            acc += dtMs; frames++;
+            if (frames >= 30) {
+              const avg = acc / frames; acc = 0; frames = 0;
+              scale = avg > 20 ? Math.max(0.72, scale - 0.05) : avg < 11 ? Math.min(1.0, scale + 0.05) : scale;
+            }
+          }
+        }
+        function stop() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
+        function sync() { if (document.hidden || !inView) { stop(); return; } if (!rafId) { last = performance.now(); rafId = requestAnimationFrame(loop); } }
+        function loop(now) { rafId = 0; if (document.hidden || !inView) return; draw(now); if (!reduced) sync(); }
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver((e) => { inView = e[0]?.isIntersecting !== false; sync(); }, { threshold: 0.02 }).observe(canvas);
+        }
+        document.addEventListener("visibilitychange", sync);
+        motionPreference.addEventListener("change", (ev) => { reduced = ev.matches; stop(); sync(); });
+        sync();
+      })();
+
+      (() => {
+        const SHOTS = {
+          "02": { src: "./screenshots/02-spatial-deck.png", caption: "Clean Spatial Neural Map — Frontend, Backend, MCP/Tools, Tests & Policy Gate in one view." },
+          "05": { src: "./screenshots/05-runs-swarm.png", caption: "Runs & Swarm Activity — track parallel subagent orbs, real token cost, and instant rollback checkpoints." },
+          "06": { src: "./screenshots/06-memory-skills.png", caption: "Memory & Skills — control workspace provenance memory and reusable architectural skill packs." },
+          "07": { src: "./screenshots/07-ship-packages.png", caption: "Ship & Packages — review changes, push to GitHub, and install npm/Cargo/Python packages in one click." },
+          "04": { src: "./screenshots/04-tuner-3d.png", caption: "60 FPS Live Parameter Tuner — shape visuals and uniforms live and sync to code at $0." },
+        };
+        const vpImg = document.getElementById("vp-img");
+        const vpCap = document.getElementById("vp-caption");
+        const tabs = document.querySelectorAll("#vp-tabs .vp-tab");
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
+
+        function selectShot(id) {
+          const item = SHOTS[id];
+          if (!item) return;
+          vpImg.src = item.src;
+          vpCap.textContent = item.caption;
+          tabs.forEach((b) => b.classList.toggle("active", b.dataset.shot === id));
+        }
+        tabs.forEach((b) => b.addEventListener("click", () => selectShot(b.dataset.shot)));
+        document.getElementById("vp-stage")?.addEventListener("click", () => { lightboxImg.src = vpImg.src; lightbox.classList.add("open"); });
+        lightbox?.addEventListener("click", () => lightbox.classList.remove("open"));
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") lightbox?.classList.remove("open"); });
+
+        // Active navbar scroll-spy
+        const navLinks = Array.from(document.querySelectorAll('.nav-center a[href^="#"]'));
+        const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+        if ("IntersectionObserver" in window && sections.length) {
+          const setActive = (id) => navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${id}`));
+          const spy = new IntersectionObserver((entries) => {
+            const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+            if (visible?.target?.id) setActive(visible.target.id);
+          }, { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] });
+          sections.forEach((s) => spy.observe(s));
+        }
+
+        // Mobile drawer toggle
+        const menuBtn = document.getElementById("mobile-menu-btn");
+        const drawer = document.getElementById("mobile-drawer");
+        menuBtn?.addEventListener("click", () => {
+          const open = drawer.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", String(open));
+          menuBtn.textContent = open ? "Close" : "Menu";
+        });
+        drawer?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+          drawer.classList.remove("open");
+          menuBtn?.setAttribute("aria-expanded", "false");
+          if (menuBtn) menuBtn.textContent = "Menu";
+        }));
+      })();
+    </script>
+  </body>
+</html>
